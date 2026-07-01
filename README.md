@@ -38,6 +38,34 @@ It operates completely serverless when hosted on Netlify, using **Netlify Functi
 
 ---
 
+## 📖 How to Use SyncPaste
+
+### 1. Configure Your Session
+Before sending your first clip, it is recommended to set up your environment:
+- Look for the **Settings / Room** icon located at the top right of the dashboard and click it.
+- **Room Code**: Type in a unique name for your clipboard room. Anyone using the same room code on the same server will sync with you.
+- **Device Name**: Assign a recognizable name to the device you are currently using.
+- **Sync Interval**: Choose how often your browser should check for new content (e.g., every 3 seconds). If you prefer manual updates, you can turn this off.
+
+### 2. Share Your Content
+Sending data is designed to be intuitive and fast:
+- **Select the Format**: Use the tabs to choose what you're sharing (Text, Code, Link, Prompt, or File).
+- **Format-Specific Options**:
+  - If you chose **Code**, a dropdown will appear allowing you to select the programming language for accurate syntax highlighting.
+  - If you chose **File**, click the designated upload box to attach your file (remember the 4MB serverless limit).
+- **Set a Lifespan**: Use the expiration dropdown to decide how long the paste should live on the server before it is automatically wiped.
+- **Send**: Click the **Send** button, and your paste will immediately broadcast to all devices in your room.
+
+### 3. Interact with the Feed
+Your clipboard feed automatically populates with new items. You can:
+- **Copy**: Click the **Copy** button to instantly push the text or code snippet directly into your device's local clipboard.
+- **Download**: If someone shared a file, simply click on the file's name or icon to download it.
+- **Search**: Use the search bar to find an older paste by keyword, device name, or language.
+- **Delete**: Click the **Delete** button on a specific paste to remove it from the room for everyone.
+- **Clear Everything**: Need to start fresh? Open the settings modal and use the **Clear Room** option to delete all pastes in your current room permanently.
+
+---
+
 ## 🛠️ How it Works under the Hood
 
 1.  **State Management:** The frontend (`app.js`) checks `localStorage` for your **Room Code** and **Device Name**.

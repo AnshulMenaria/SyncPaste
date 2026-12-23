@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
+    "test": "node --test tests/*.test.mjs",
     "build": "echo 'No build step required'"
   },
   "dependencies": {

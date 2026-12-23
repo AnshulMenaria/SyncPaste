@@ -71,7 +71,8 @@ Your clipboard feed automatically populates with new items. You can:
 1.  **State Management:** The frontend (`app.js`) checks `localStorage` for your **Room Code** and **Device Name**.
 2.  **Creating a Paste:** You write/paste text, choose a type (Code, Text, Prompt, Link), and submit. A `POST` request goes to `/api/paste`.
 3.  **Local Dev Persistence:** In `server.js`, the POST request parses the body and appends it to `.data/pastes.json` under the namespace of the current Room Code.
-4.  **Production (Netlify) Persistence:** In `netlify/functions/paste.js`, the request checks for Upstash Redis variables. If set, it stores data in Upstash Redis (shared persistent database). If not, it falls back to Netlify Blobs, and then to container memory.
+4.  **Production (Netlify) Persistence:** The function (`netlify/functions/paste.js`, logic in `lib/paste-core.js`) uses Upstash Redis when `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` are set and valid (see `.env.example`), otherwise Netlify Blobs (strong consistency). Read/write/delete fall through Redis → Blobs symmetrically; if every backend fails the API returns **500** instead of pretending the paste saved. Responses carry `X-SyncPaste-Storage` (and `X-SyncPaste-Degraded` when a fallback was used), and `GET /api/paste?health=1` reports backend health. There is no in-memory fallback — serverless memory is not persistence.
+    *   ⚠️ If the Upstash variables are set but **invalid** (wrong/expired token), pastes are stored in Blobs and the function logs `storage_read_failed`/`storage_write_failed` with status 401. Fix the values in Netlify → Site configuration → Environment variables (or delete both variables to use Blobs only), then redeploy.
 5.  **Syncing:** Every few seconds, the browser makes a `GET` request to `/api/paste?room=ROOM_CODE` to fetch new pastes and renders them. If it is a code block, `Highlight.js` formats the syntax.
 
 ---
